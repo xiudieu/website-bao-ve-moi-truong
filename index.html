@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hành Tinh Xanh - Bảo Vệ Môi Trường</title>
+    <style>
+        :root {
+            --primary-color: #4caf50;
+            --accent-color: #ffeb3b;
+            --glass-bg: rgba(0, 0, 0, 0.4); /* Nền mờ tối để chữ trắng nổi bật */
+            --nav-bg: rgba(46, 125, 50, 0.95);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1920&q=80') fixed center;
+            background-size: cover;
+            color: #fff;
+            line-height: 1.6;
+        }
+
+        /* CHỮ TRẮNG DỄ ĐỌC */
+        .text-light {
+            color: white !important;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+        }
+
+        /* THANH ĐIỀU HƯỚNG */
+        nav {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: var(--nav-bg);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 14px;
+            margin: 0 20px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent-color);
+        }
+
+        /* BANNER SLIDER */
+        .hero-slider {
+            position: relative;
+            height: 80vh;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1.5s ease;
+            z-index: -1;
+        }
+
+        .slide.active { opacity: 1; }
+
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(60%);
+        }
+
+        .hero-text {
+            text-align: center;
+            z-index: 1;
+        }
+
+        .hero-text h1 {
+            font-size: 4rem;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.6);
+        }
+
+        /* NỘI DUNG CHÍNH */
+        .main-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 50px 20px;
+        }
+
+        .card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 40px;
+            margin-bottom: 40px;
+            border-radius: 20px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .card h2 {
+            color: var(--primary-color);
+            font-size: 2rem;
+            margin-bottom: 20px;
+            border-left: 5px solid var(--primary-color);
+            padding-left: 15px;
+        }
+
+        .card img {
+            width: 100%;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        /* STYLE DANH SÁCH UL LI */
+        ul {
+            list-style: none;
+            margin-top: 15px;
+        }
+
+        ul li {
+            padding: 12px 0;
+            padding-left: 40px;
+            position: relative;
+            font-size: 1.1rem;
+        }
+
+        ul li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--primary-color);
+            font-weight: bold;
+            font-size: 1.3rem;
+        }
+
+        .highlight-yellow {
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+
+        /* VIDEO */
+        .video-container {
+            border-radius: 15px;
+            overflow: hidden;
+            margin-top: 20px;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #1b5e20;
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+
+        @media (max-width: 600px) {
+            .hero-text h1 { font-size: 2.5rem; }
+            nav { flex-direction: column; padding: 10px; }
+            nav a { margin: 5px 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#">Trang chủ</a>
+        <a href="#vande">Thực trạng</a>
+        <a href="#giaiphap">Giải pháp 3R</a>
+        <a href="#video">Phim ngắn</a>
+        <a href="#hanhdong">Hành động</a>
+    </nav>
+
+    <div class="hero-slider">
+        <div class="slide active"><img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1920&q=80"></div>
+        <div class="slide"><img src="https://images.unsplash.com/photo-1501854140801-50d01698950b?auto=format&fit=crop&w=1920&q=80"></div>
+        <div class="slide"><img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1920&q=80"></div>
+        <div class="hero-text">
+            <h1>SAVE THE PLANET</h1>
+            <p>Hành động nhỏ vì một tương lai xanh</p>
+        </div>
+    </div>
+
+    <div class="main-content">
+
+        <div class="card" id="vande">
+            <h2>Thực trạng Môi trường</h2>
+            <img src="https://images.unsplash.com/photo-1611273426858-450d8e3c9fce?auto=format&fit=crop&w=800&q=80">
+            <p class="text-light">Trái Đất đang đối mặt với biến đổi khí hậu và ô nhiễm rác thải nhựa nghiêm trọng. Mỗi năm có hàng triệu tấn rác thải đổ ra đại dương, đe dọa trực tiếp đến sự sống của muôn loài.</p>
+        </div>
+
+        <div class="card" id="giaiphap">
+            <h2>Giải pháp 3R</h2>
+            <p class="text-light">Để bảo vệ môi trường, chúng ta cần thực hiện quy tắc 3R mỗi ngày:</p>
+            <ul>
+                <li>
+                    <span class="highlight-yellow">Reduce (Giảm thiểu):</span> 
+                    <span class="text-light">Hạn chế tối đa việc mua sắm không cần thiết và cắt giảm lượng rác thải sinh hoạt hàng ngày.</span>
+                </li>
+                <li>
+                    <span class="highlight-yellow">Reuse (Tái sử dụng):</span> 
+                    <span class="text-light">Tận dụng lại các đồ dùng cũ thay vì vứt bỏ sau một lần sử dụng để kéo dài vòng đời sản phẩm.</span>
+                </li>
+                <li>
+                    <span class="highlight-yellow">Recycle (Tái chế):</span> 
+                    <span class="text-light">Phân loại rác tại nguồn để các vật liệu như nhựa, giấy, kim loại được đưa đi tái chế thành sản phẩm mới.</span>
+                </li>
+            </ul>
+        </div>
+
+        <div class="card" id="video">
+            <h2>Phim ngắn về Môi trường</h2>
+            <div class="video-container">
+                <iframe width="100%" height="450" src="https://www.youtube.com/embed/m2_oaoNp5-Y" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            </div>
+        </div>
+
+        <div class="card" id="hanhdong">
+            <h2>Chúng ta cần làm gì?</h2>
+            <img src="https://www.cleanipedia.com/images/5iwkm8ckyw6v/3aWt399WjYdG4PpZ4FZFMe/ce10df27e991ff70661a66aee59b90a9/NDcwODg3NV9Db3Zlcl9SdW5nLmpwZw/600w/c%C3%A1c-bi%E1%BB%87n-ph%C3%A1p-b%E1%BA%A3o-v%E1%BB%87-c%C3%A2y-xanh-v%C3%AC-m%C3%B4i-tr%C6%B0%E1%BB%9Dng.avif">
+            <ul>
+                <li class="text-light">Hạn chế túi nilon và ly nhựa dùng một lần.</li>
+                <li class="text-light">Tiết kiệm điện và nguồn nước sạch.</li>
+                <li class="text-light">Sử dụng xe đạp hoặc phương tiện công cộng khi có thể.</li>
+                <li class="text-light">Tích cực tham gia trồng cây và bảo vệ rừng.</li>
+                <li class="text-light">Lan tỏa ý thức sống xanh đến cộng đồng xung quanh.</li>
+            </ul>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>© 2026 - DỰ ÁN MÔI TRƯỜNG XANH</p>
+    </footer>
+
+    <script>
+        // SLIDER TỰ ĐỘNG
+        let slides = document.querySelectorAll(".slide");
+        let currentSlide = 0;
+        setInterval(() => {
+            slides[currentSlide].classList.remove("active");
+            currentSlide = (currentSlide + 1) % slides.length;
+            slides[currentSlide].classList.add("active");
+        }, 5000);
+
+        // HIỆU ỨNG HIỆN DẦN KHI CUỘN
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add("visible");
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll(".card").forEach(card => observer.observe(card));
+    </script>
+</body>
+</html>
